@@ -2,6 +2,8 @@
 
 **A lightweight collaborative document editor** — Google-Docs-inspired, built for the Ajaia AI-Native Full Stack Developer Assignment.
 
+**Live demo:** https://docnest-f9av.onrender.com (free tier — first load can take ~50 s)
+
 Create and edit rich-text documents in the browser, import `.txt` / `.md` / `.docx` files as editable documents, and share documents with other users with **owner / editor / viewer** roles. Everything persists in SQLite.
 
 ---

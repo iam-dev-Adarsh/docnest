@@ -1,8 +1,8 @@
 # SUBMISSION — DocNest (Ajaia AI-Native Full Stack Developer Assignment)
 
 **Candidate:** Adarsh kumar singh — iamvoid03@gmail.com
-**Live product URL:** `<RENDER_URL — see VIDEO_URL.txt / portal submission>` (one-click fallback: https://render.com/deploy?repo=https://github.com/iam-dev-Adarsh/docnest)
-**Source code (public repo):** https://github.com/iam-dev-Adarsh/docnest
+**Live product URL:** https://docnest-f9av.onrender.com  
+**Source code (public repo):** https://github.com/iam-dev-Adarsh/docnest  
 **Walkthrough video:** see `VIDEO_URL.txt`
 
 ## Exactly what is included
@@ -14,7 +14,7 @@
 | 3 | Architecture note (Markdown) | `ARCHITECTURE.md` |
 | 4 | AI workflow note (Markdown) | `AI_WORKFLOW.md` |
 | 5 | `SUBMISSION.md` (this file) | repo root |
-| 6 | Live product URL | `<RENDER_URL>` |
+| 6 | Live product URL | https://docnest-f9av.onrender.com |
 | 7 | Walkthrough video URL text file | `VIDEO_URL.txt` |
 | 8 | Screenshots | `docs/screenshots/` (editor, sharing panel) |
 | 9 | Automated tests | `tests/api.test.js` — run `npm test` |
