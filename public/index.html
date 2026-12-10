@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocNest — Collaborative Document Editor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Login -->
+  <div id="login-view" class="login-wrap hidden">
+    <div class="login-card">
+      <div class="logo">🪺 <span>DocNest</span></div>
+      <p class="muted">Lightweight collaborative documents. Sign in with a seeded demo account.</p>
+      <form id="login-form">
+        <label>Email <input id="login-email" type="email" autocomplete="username" required placeholder="ada@docnest.dev"></label>
+        <label>Password <input id="login-password" type="password" autocomplete="current-password" required placeholder="demo1234"></label>
+        <button type="submit" class="btn primary wide">Sign in</button>
+        <p id="login-error" class="error hidden"></p>
+      </form>
+      <div class="seed-accounts">
+        <span class="muted">One-click demo accounts:</span>
+        <button class="btn ghost seed" data-email="ada@docnest.dev">Ada Lovelace</button>
+        <button class="btn ghost seed" data-email="grace@docnest.dev">Grace Hopper</button>
+        <button class="btn ghost seed" data-email="linus@docnest.dev">Linus Torvalds</button>
+        <span class="muted small">password: <code>demo1234</code></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- App -->
+  <div id="app-view" class="app hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo small-logo">🪺 <span>DocNest</span></div>
+      </div>
+      <div class="topbar-center">
+        <input id="doc-title" class="title-input" maxlength="200" placeholder="Untitled document" disabled>
+        <span id="save-status" class="save-status"></span>
+      </div>
+      <div class="topbar-right">
+        <button id="share-btn" class="btn ghost" disabled>Share</button>
+        <span id="user-chip" class="user-chip"></span>
+        <button id="logout-btn" class="btn ghost">Sign out</button>
+      </div>
+    </header>
+
+    <div class="body">
+      <aside class="sidebar">
+        <div class="sidebar-actions">
+          <button id="new-doc-btn" class="btn primary wide">＋ New document</button>
+          <button id="import-btn" class="btn wide">⬆ Import .txt / .md / .docx</button>
+          <input id="import-file" type="file" accept=".txt,.md,.markdown,.docx" class="hidden">
+        </div>
+        <div class="doc-group">
+          <h3>My documents</h3>
+          <ul id="owned-list" class="doc-list"></ul>
+        </div>
+        <div class="doc-group">
+          <h3>Shared with me</h3>
+          <ul id="shared-list" class="doc-list"></ul>
+        </div>
+      </aside>
+
+      <main class="editor-wrap">
+        <div id="toolbar" class="toolbar hidden">
+          <select id="block-format" class="tool-select" title="Text style">
+            <option value="p">Normal text</option>
+            <option value="h1">Heading 1</option>
+            <option value="h2">Heading 2</option>
+            <option value="h3">Heading 3</option>
+          </select>
+          <span class="tool-sep"></span>
+          <button class="tool-btn" data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+          <button class="tool-btn" data-cmd="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+          <button class="tool-btn" data-cmd="underline" title="Underline (Ctrl+U)"><u>U</u></button>
+          <span class="tool-sep"></span>
+          <button class="tool-btn" data-cmd="insertUnorderedList" title="Bulleted list">•≡</button>
+          <button class="tool-btn" data-cmd="insertOrderedList" title="Numbered list">1≡</button>
+          <span class="tool-sep"></span>
+          <button class="tool-btn" data-cmd="removeFormat" title="Clear formatting">⌫A</button>
+        </div>
+
+        <div id="editor" class="editor hidden" contenteditable="true" spellcheck="true"></div>
+
+        <div id="empty-state" class="empty-state hidden">
+          <div class="empty-card">
+            <h2>🪺 Welcome to DocNest</h2>
+            <p class="muted">Select a document on the left, or create a new one to start writing.</p>
+            <button id="empty-new-btn" class="btn primary">＋ New document</button>
+          </div>
+        </div>
+      </main>
+
+      <aside id="share-panel" class="share-panel hidden">
+        <div class="share-head">
+          <h3>Share “<span id="share-doc-title"></span>”</h3>
+          <button id="share-close" class="btn ghost">✕</button>
+        </div>
+        <form id="share-form" class="share-form">
+          <input id="share-email" type="email" placeholder="user@docnest.dev" required>
+          <select id="share-role">
+            <option value="editor">Can edit</option>
+            <option value="viewer">Can view</option>
+          </select>
+          <button type="submit" class="btn primary">Grant access</button>
+        </form>
+        <p id="share-error" class="error hidden"></p>
+        <ul id="share-list" class="share-list"></ul>
+        <p class="muted small">Demo users: ada@, grace@, linus@docnest.dev</p>
+      </aside>
+    </div>
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

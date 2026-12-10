@@ -1,0 +1,19 @@
+{
+  "name": "docnest",
+  "version": "1.0.0",
+  "description": "DocNest - a lightweight collaborative document editor",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "express": "^5.2.1",
+    "multer": "^2.0.2"
+  }
+}
