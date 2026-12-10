@@ -63,6 +63,16 @@ Covers: authentication, document CRUD, rich-content persistence, HTML sanitizati
 - [ARCHITECTURE.md](ARCHITECTURE.md) — decisions and tradeoffs
 - [AI_WORKFLOW.md](AI_WORKFLOW.md) — how AI was used (and where it wasn't trusted blindly)
 
+## Deployment
+
+**One-click (Render free tier):**
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/iam-dev-Adarsh/docnest)
+
+Or with Docker anywhere: `docker build -t docnest . && docker run -p 3000:3000 docnest`
+
+> Honest caveat (also in ARCHITECTURE.md): Render's free plan has an **ephemeral disk**, so the SQLite file resets on service restart (e.g. cold start after idle). Demo accounts and a welcome doc auto-reseed so the app is always reviewable. Local runs persist normally in `./data/docnest.db`.
+
 ## Environment variables
 
 | Var       | Default               | Purpose                     |

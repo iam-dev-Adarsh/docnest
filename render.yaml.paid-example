@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: docnest
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/auth/me
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DB_PATH
+        value: /var/data/docnest.db
+    disk:
+      name: docnest-data
+      mountPath: /var/data
+      sizeGB: 1

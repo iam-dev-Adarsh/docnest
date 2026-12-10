@@ -1,0 +1,21 @@
+# Render Blueprint — one-click deploy
+#
+# NOTE: This uses Render's free plan. Free instances have an ephemeral disk:
+# the SQLite DB resets when the service restarts (cold starts after idle are
+# common on free tiers). The app reseeds demo accounts + a welcome document
+# automatically on a fresh database, so the demo is always reviewable.
+# For durable storage, see render.yaml.paid-example (1 GB persistent disk)
+# or run locally where ./data/docnest.db persists normally.
+services:
+  - type: web
+    name: docnest
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/auth/me
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DB_PATH
+        value: /tmp/docnest.db
